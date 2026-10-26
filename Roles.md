@@ -1,12 +1,14 @@
+# Ansible Role
+
 An **Ansible Role** is a **standard way of organizing Ansible automation into reusable components**.
 
-Instead of putting everything inside one large playbook, you divide the automation into folders/files based on purpose.
+Instead of putting everything inside one large playbook, you divide the automation into folders and files based on their purpose.
 
-### Simple example
+### Simple Example
 
 Suppose you want to install and configure **Nginx**.
 
-Without a role:
+### Without a Role
 
 ```yaml
 - hosts: webservers
@@ -27,7 +29,9 @@ Without a role:
         state: started
 ```
 
-With a role:
+### With a Role
+
+The project can be organized like this:
 
 ```text
 roles/
@@ -55,21 +59,21 @@ Your playbook becomes much cleaner:
     - nginx
 ```
 
-### What each folder does
+### What Each Folder Does
 
 | Folder | Purpose |
 |---|---|
 | `tasks/` | Main automation tasks |
-| `handlers/` | Actions triggered by `notify`, e.g. restart service |
+| `handlers/` | Actions triggered by `notify`, such as restarting a service |
 | `templates/` | Jinja2 configuration templates |
 | `files/` | Static files to copy |
 | `vars/` | Role variables with higher precedence |
-| `defaults/` | Default variables; easy to override |
-| `meta/` | Role dependencies/metadata |
+| `defaults/` | Default variables that can be overridden |
+| `meta/` | Role dependencies and metadata |
 
-### Real DevOps example
+### Real DevOps Example
 
-You could create:
+You could create the following roles:
 
 ```text
 roles/
@@ -95,10 +99,13 @@ Then reuse them across different environments:
     - nginx
 ```
 
-### Interview answer
+The same `docker` or `java` role can be reused across multiple servers and environments.
 
-> **"Ansible role is a reusable and standardized structure for organizing Ansible automation. It separates tasks, variables, templates, files, and handlers into predefined directories, making automation modular, maintainable, and reusable across different environments."**
+### Interview Answer
 
-**Key point:**  
-**Playbook = what you want to automate**  
-**Role = reusable structure containing the automation logic**
+> Ansible Role is a reusable and standardized structure for organizing Ansible automation. It separates tasks, variables, templates, files, and handlers into predefined directories, making automation modular, maintainable, and reusable across different environments.
+
+### Key Point
+
+- **Playbook:** What you want to automate.
+- **Role:** A reusable structure containing the automation logic.
